@@ -488,6 +488,10 @@ main {
   transition: background-color 0.2s ease;
 }
 
+.menu-link[hidden] {
+  display: none;
+}
+
 .menu-link:hover,
 .menu-link:focus-visible {
   background-color: var(--verde-claro);
@@ -496,6 +500,17 @@ main {
 .menu-indisponivel {
   color: var(--cinza);
   cursor: default;
+}
+
+.menu-requer-premium::after {
+  margin-left: auto;
+  font-size: 12px;
+  content: '🔒';
+}
+
+.menu-indisponivel.menu-requer-premium {
+  color: var(--verde-escuro);
+  cursor: pointer;
 }
 
 .menu-secao-outros {

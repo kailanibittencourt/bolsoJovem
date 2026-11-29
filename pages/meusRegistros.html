@@ -109,66 +109,90 @@
         </header>
 
         <h2 class="menu-titulo-acessivel" id="menu-titulo">Menu principal</h2>
-
-        <!-- Navegação -->
         <section class="menu-secao">
           <h3>Navegação</h3>
 
           <a href="../index.html" class="menu-link">
-            <span class="menu-icone">
-              <img src="../assets/icon/house.svg" alt="" />
-            </span>
+            <span class="menu-icone"
+              ><img src="../assets/icon/house.svg" alt=""
+            /></span>
             Início
           </a>
 
           <a href="../pages/meusRegistros.html" class="menu-link">
-            <span class="menu-icone">
-              <img src="../assets/icon/receipt-text.svg" alt="" />
-            </span>
+            <span class="menu-icone"
+              ><img src="../assets/icon/receipt-text.svg" alt=""
+            /></span>
             Meus Registros
           </a>
 
           <a href="../pages/jornandaFinanceira.html" class="menu-link">
-            <span class="menu-icone">
-              <img src="../assets/icon/clock.svg" alt="" />
-            </span>
+            <span class="menu-icone"
+              ><img src="../assets/icon/clock.svg" alt=""
+            /></span>
             Jornada Financeira
           </a>
         </section>
 
-        <!-- Espaço Premium -->
         <section class="menu-secao">
           <h3>Espaço Premium</h3>
 
+          <a href="../pages/meuPainel.html" class="menu-link">
+            <span class="menu-icone"
+              ><img src="../assets/icon/trending-up.svg" alt=""
+            /></span>
+            Meu Painel
+            <span class="menu-selo">PRO</span>
+          </a>
+
+          <span class="menu-link menu-indisponivel" aria-disabled="true">
+            <span class="menu-icone"
+              ><img src="../assets/icon/wallet.png" alt=""
+            /></span>
+            Orçamento
+          </span>
+
+          <span class="menu-link menu-indisponivel" aria-disabled="true">
+            <span class="menu-icone"
+              ><img src="../assets/icon/piggy-bank.svg" alt=""
+            /></span>
+            Minhas Metas
+          </span>
+
           <a href="../pages/assinarPremium.html" class="menu-link">
-            <span class="menu-icone">
-              <img src="../assets/icon/star.svg" alt="" />
-            </span>
+            <span class="menu-icone"
+              ><img src="../assets/icon/star.svg" alt=""
+            /></span>
             Assinar Premium
             <span class="menu-selo">PRO</span>
           </a>
         </section>
 
-        <!-- Outros -->
         <section class="menu-secao menu-secao-outros">
           <h3>Outros</h3>
 
-          <a href="#" class="menu-link abrir-modal" data-modal="modal-login">
-            <span class="menu-icone">
-              <img src="../assets/img/perfil.svg" alt="" />
-            </span>
+          <a href="../pages/perfil.html" class="menu-link">
+            <span class="menu-icone"
+              ><img src="../assets/img/perfil.svg" alt=""
+            /></span>
             Meu Perfil
           </a>
 
+          <a href="../pages/configurações.html" class="menu-link">
+            <span class="menu-icone"
+              ><img src="../assets/icon/pencil.svg" alt=""
+            /></span>
+            Configurações
+          </a>
+
           <a href="#" class="menu-link abrir-modal" data-modal="modal-registro">
-            <span class="menu-icone">
-              <img src="../assets/icon/circle-plus.svg" alt="" />
-            </span>
+            <span class="menu-icone"
+              ><img src="../assets/icon/circle-plus.svg" alt=""
+            /></span>
             Novo Registro
           </a>
         </section>
 
-        <!-- Divulgação Premium -->
         <section class="menu-card-premium">
           <strong>Desbloqueie seu potencial!</strong>
 
@@ -536,6 +560,35 @@
       </form>
     </dialog>
 
+    <section
+      id="estado-acesso-registros"
+      class="estado-acesso-registros"
+      aria-live="polite"
+      hidden
+    >
+      <h1 id="titulo-estado-acesso">Entre para acessar seus registros</h1>
+      <p id="texto-estado-acesso">
+        Entre na sua conta ou crie um cadastro para visualizar e salvar suas
+        movimentações.
+      </p>
+      <div class="acoes-estado-acesso">
+        <button
+          type="button"
+          class="botao-verde abrir-modal"
+          data-modal="modal-login"
+        >
+          Entrar
+        </button>
+        <button
+          type="button"
+          class="botao-verde abrir-modal"
+          data-modal="modal-cadastro"
+        >
+          Criar conta
+        </button>
+      </div>
+    </section>
+
     <!-- Main -->
     <main class="main-registros">
       <!-- Cards Financeiros -->
@@ -636,6 +689,8 @@
             <option value="familia">Família</option>
             <option value="trabalho">Trabalho</option>
             <option value="renda-extra">Renda Extra</option>
+            <option value="salario">Salário</option>
+            <option value="outros">Outros</option>
           </select>
         </div>
       </section>
@@ -735,7 +790,9 @@
       </div>
     </footer>
 
+    <script src="../js/acesso.js"></script>
     <script src="../js/modal.js"></script>
+    <script src="../js/acesso-interface.js"></script>
     <script src="../js/pages/meusRegistros.js"></script>
   </body>
 </html>
