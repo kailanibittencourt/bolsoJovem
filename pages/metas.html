@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BolsoJovem — Metas Financeiras</title>
+
+    <!-- Fontes do projeto (Plus Jakarta Sans + Inter) para manter a tipografia consistente -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../css/metas.css" />
+  </head>
+
+  <body id="metas" data-page="metas">
+
+    <!-- HEADER(carregado de /componentes/header.html)
+       O menu hambúrguer pode apontar para "metas.html" ou "metas.html#metas".-->
+    <!-- Precisa linkar o header-->
+
+    <div id="header-container"></div>
+
+    <!-- CONTEÚDO PRINCIPAL DA TELA DE METAS -->
+
+    <main class="metas-page" aria-label="Tela de Metas">
+      <!-- Banner verde superior -->
+      <section class="hero-banner">
+        <div class="hero-banner__content">
+          <span class="hero-badge">
+            <!-- [ÍCONE PRONTO] Bolinha/ícone verde ao lado de "Seu dinheiro mais organizado" -->
+            <img
+              src="../assets/icon/quadro-metas.svg"
+              alt=""
+              class="icon-inline"
+            />
+            Seu dinheiro mais organizado
+          </span>
+
+          <h1>Vamos realizar seus planos!</h1>
+          <p>Organize seu dinheiro e acompanhe suas conquistas.</p>
+        </div>
+
+        <div class="hero-banner__actions">
+          <div class="hero-chart-icon" aria-hidden="true">
+            <img src="assets/icones/icone-grafico-banner.svg" alt="" />
+          </div>
+
+          <!-- Botão "+ Nova Meta" (abre o modal sobreposto) -->
+          <button type="button" class="btn-pill-lime js-abrir-modal">
+            <img src="../assets/icon/akar-icons_plus.svg" alt="" class="icon-btn" />
+            <span>Nova Meta</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Cards de resumo: TOTAL ECONOMIZADO e METAS ATIVAS -->
+      <section class="resumo-grid">
+        <article class="resumo-card resumo-card--destaque">
+          <div class="resumo-card__topo">
+            <span class="resumo-card__label">TOTAL ECONOMIZADO</span>
+            <span class="pill-economia">
+              <img src="../assets/icon/shooting-star.svg" alt="" class="icon-xs"/>
+              + Economia do mês
+            </span>
+          </div>
+
+          <strong class="resumo-card__valor" id="total-economizado"
+            >R$ 1.380,00</strong
+          >
+
+          <div class="resumo-card__rodape">
+            <span>Atualizado Hoje</span>
+            <img src="../assets/icon/arrow-up-right-green.svg" alt="" class="icon-xs"/>
+          </div>
+        </article>
+
+        <article class="resumo-card">
+          <div class="resumo-card__topo">
+            <span class="resumo-card__label">METAS ATIVAS</span>
+            <img src="../assets/icon/chart.svg" alt="" class="icon-anel"/>
+          </div>
+
+          <strong class="resumo-card__valor" id="total-metas-ativas">2</strong>
+
+          <div class="resumo-card__rodape">
+            <span>Atualizado Hoje</span>
+            <img src="../assets/icon/arrow-up-right-green.svg" alt="" class="icon-xs"/>
+          </div>
+        </article>
+      </section>
+
+      <!-- Seção: Metas Financeiras -->
+      <section class="metas-section" id="secao-metas-financeiras">
+        <div class="section-header">
+          <div class="section-title-group">
+            <span class="section-icon-box section-icon-box--laranja">
+              <img src="../assets/icon/target.svg" alt="" />
+            </span>
+            <h2>Metas Financeiras</h2>
+          </div>
+
+          <a href="#todas-as-metas" class="link-ver-todas" id="btn-ver-todas"
+            >Ver todas &gt;</a>
+        </div>
+
+        <div class="metas-lista" id="lista-metas">
+          <!-- Meta 1 -->
+          <article class="meta-card" data-progresso="25">
+            <div class="meta-card__header">
+              <div class="meta-card__info">
+                <span class="meta-card__icone">
+                  <!-- [ÍCONE PRONTO] Ícone de TV no card "Compra uma TV" -->
+                  <img src="assets/icones/icone-tv.svg" alt="TV" />
+                </span>
+                <div>
+                  <h3>Compra uma TV</h3>
+                  <p class="meta-card__valores">R$ 600 de R$ 2.400</p>
+                </div>
+              </div>
+              <span class="badge-progresso badge-progresso--suave">25%</span>
+            </div>
+
+            <div
+              class="barra-progresso"
+              role="progressbar"
+              aria-valuenow="25"
+              aria-valuemin="0"
+              aria-valuemax="100"
+            >
+              <div
+                class="barra-progresso__preenchimento"
+                style="width: 25%"
+              ></div>
+            </div>
+
+            <div class="meta-card__previsao">
+              <!-- [ÍCONE PRONTO] Ícone de calendário ao lado de "Previsão: 8 meses" -->
+              <img
+                src="assets/icones/icone-calendario.svg"
+                alt=""
+                class="icon-xs"
+              />
+              <span>Previsão: 8 meses</span>
+            </div>
+          </article>
+
+          <!-- Meta 2 -->
+          <article class="meta-card" data-progresso="78">
+            <div class="meta-card__header">
+              <div class="meta-card__info">
+                <span class="meta-card__icone">
+                  <!-- [ÍCONE PRONTO] Ícone de reserva no card "Reserva 1° Mês" -->
+                  <img src="assets/icones/icone-reserva.svg" alt="Reserva" />
+                </span>
+                <div>
+                  <h3>Reserva 1° Mês</h3>
+                  <p class="meta-card__valores">R$ 780 de R$ 1.000</p>
+                </div>
+              </div>
+              <span class="badge-progresso badge-progresso--verde">78%</span>
+            </div>
+
+            <div
+              class="barra-progresso"
+              role="progressbar"
+              aria-valuenow="78"
+              aria-valuemin="0"
+              aria-valuemax="100"
+            >
+              <div
+                class="barra-progresso__preenchimento"
+                style="width: 78%"
+              ></div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Botão central para abrir o modal -->
+      <div class="cta-central">
+        <button
+          type="button"
+          class="btn-criar-meta-destaque js-abrir-modal"
+          id="btn-abrir-modal-meta"
+        >
+          <span class="btn-criar-meta-destaque__titulo">Criar nova meta</span>
+          <span class="btn-criar-meta-destaque__sub"
+            >Defina um objetivo e comece a economizar</span
+          >
+        </button>
+      </div>
+
+      <!-- Seção: Desafios -->
+      <section class="desafios-section" id="secao-desafios">
+        <div class="section-title-group desafios-titulo">
+          <h2>DESAFIOS</h2>
+          <!-- [ÍCONE PRONTO] Ícone de troféu ao lado de "DESAFIOS" -->
+          <img
+            src="assets/icones/icone-trofeu.svg"
+            alt=""
+            class="icon-trofeu"
+          />
+        </div>
+
+        <div class="desafios-lista">
+          <article class="desafio-card">
+            <div class="desafio-card__esquerda">
+              <span class="desafio-icone desafio-icone--amarelo">
+                <!-- [ÍCONE PRONTO] Ícone de porquinho/moeda ("Desafio dos 5 reais") -->
+                <img src="assets/icones/icone-porquinho.svg" alt="" />
+              </span>
+              <div>
+                <h3>Desafio dos 5 reais</h3>
+                <p>Guarde R$ 5 por dia durante uma semana</p>
+              </div>
+            </div>
+            <span class="nivel-tag nivel-tag--iniciante">Iniciante</span>
+          </article>
+
+          <article class="desafio-card">
+            <div class="desafio-card__esquerda">
+              <span class="desafio-icone desafio-icone--roxo">
+                <!-- [ÍCONE PRONTO] Ícone de sacola/compras ("Semana sem compra desnecessárias") -->
+                <img src="assets/icones/icone-sacola.svg" alt="" />
+              </span>
+              <div>
+                <h3>Semana sem compra desnecessárias</h3>
+                <p>Evite gastos por impulso durante 7 dias</p>
+              </div>
+            </div>
+            <span class="nivel-tag nivel-tag--intermediario"
+              >Intermediário</span
+            >
+          </article>
+
+          <article class="desafio-card">
+            <div class="desafio-card__esquerda">
+              <span class="desafio-icone desafio-icone--azul">
+                <!-- [ÍCONE PRONTO] Ícone de calendário/desafio mensal ("Desafio dos 30 dias") -->
+                <img src="assets/icones/icone-calendario-desafio.svg" alt="" />
+              </span>
+              <div>
+                <h3>Desafio dos 30 dias</h3>
+                <p>Economize um valor escolhido durante um mês</p>
+              </div>
+            </div>
+            <span class="nivel-tag nivel-tag--avancado">Avançado</span>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <!-- 
+       3. FOOTER EXISTENTE (carregado de /componentes/footer.html)
+        -->
+    <div id="footer-container"></div>
+
+    <!-- 
+       4. MODAL DE "NOVA META" (SOBREPOSTO À TELA PRINCIPAL)
+        -->
+    <div
+      class="modal-backdrop"
+      id="modal-nova-meta"
+      aria-hidden="true"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="titulo-modal-meta"
+    >
+      <div class="modal-card modal-sonho">
+        <div class="modal-sonho__topo">
+          <span class="modal-eyebrow">NOVA META</span>
+          <h2 id="titulo-modal-meta" class="modal-sonho__titulo">
+            Qual é seu próximo sonho?
+          </h2>
+          <p class="modal-sonho__subtitulo">
+            Vamos transformar seu objetivo em um plano
+          </p>
+        </div>
+
+        <form id="form-nova-meta" class="modal-form-sonho">
+          <!-- Linha 1: Nome da meta + Data -->
+          <div class="campos-sonho-linha">
+            <div class="campo-sonho">
+              <label for="nome-meta">Nome da meta</label>
+              <input
+                type="text"
+                id="nome-meta"
+                name="nomeMeta"
+                placeholder="Ex.: Comprar um notebook"
+                required
+              />
+            </div>
+
+            <div class="campo-sonho">
+              <label for="data-meta">Data</label>
+              <div class="input-icone-wrapper">
+                <input
+                  type="date"
+                  id="data-meta"
+                  name="dataMeta"
+                  aria-label="Data (DD/MM/AAAA)"
+                  required
+                />
+                <!-- [ÍCONE PRONTO] Ícone de calendário dentro do campo Data -->
+                <img
+                  src="assets/icones/icone-calendario-modal.svg"
+                  alt=""
+                  class="input-icone-esquerdo"
+                />
+              </div>
+            </div>
+          </div>
+
+          <!-- Linha 2: Categoria + Valor Desejado -->
+          <div class="campos-sonho-linha">
+            <div class="campo-sonho">
+              <label for="categoria-meta">Categoria</label>
+              <div class="select-wrapper">
+                <select id="categoria-meta" name="categoriaMeta" required>
+                  <option value="" disabled selected>
+                    Selecione uma categoria
+                  </option>
+                  <option value="Eletrônicos">Eletrônicos</option>
+                  <option value="Reserva de Emergência">
+                    Reserva de Emergência
+                  </option>
+                  <option value="Viagem">Viagem</option>
+                  <option value="Educação">Educação</option>
+                  <option value="Outros">Outros</option>
+                </select>
+                <!-- [ÍCONE PRONTO] Seta para baixo à direita do campo Categoria -->
+                <img
+                  src="assets/icones/icone-seta-baixo.svg"
+                  alt=""
+                  class="select-icone-direito"
+                />
+              </div>
+            </div>
+
+            <div class="campo-sonho">
+              <label for="valor-desejado">Valor Desejado</label>
+              <input
+                type="number"
+                id="valor-desejado"
+                name="valorDesejado"
+                min="1"
+                step="0.01"
+                placeholder="R$ 0,00"
+                required
+              />
+            </div>
+          </div>
+
+          <!-- Linha 3: Valor que deseja guardar por mês -->
+          <div class="campo-sonho">
+            <label for="valor-mensal">Valor que deseja guardar por mês</label>
+            <input
+              type="number"
+              id="valor-mensal"
+              name="valorMensal"
+              min="0"
+              step="0.01"
+              placeholder="R$ 0,00"
+              required
+            />
+          </div>
+
+          <!-- Linha 4: Descrição do objetivo -->
+          <div class="campo-sonho">
+            <label for="descricao-meta">Valor que deseja guardar por mês</label>
+            <textarea
+              id="descricao-meta"
+              name="descricaoMeta"
+              rows="3"
+              placeholder="Conte um pouco sobre seu objetivo..."
+            ></textarea>
+          </div>
+
+          <!-- Botões Salvar e Cancelar -->
+          <div class="modal-acoes-sonho">
+            <button type="submit" class="btn-salvar-meta">Salvar</button>
+            <button
+              type="button"
+              class="btn-cancelar-link"
+              id="btn-cancelar-modal"
+            >
+              Cancelar
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <script src="../js/pages/metas.js"></script>
+  </body>
+</html>
