@@ -168,3 +168,67 @@ body {
 .pg > main {
   width: 100%;
 }
+
+/* =========================================
+   AJUSTES DE CONTEÚDO DOS TERMOS DE USO
+========================================= */
+
+/* Espaçamento entre parágrafos */
+.pg .card section p + p {
+  margin-top: 10px;
+}
+
+/* Espaçamento entre título e texto */
+.pg .card section h2 {
+  margin-bottom: 12px;
+}
+
+/* Organização das listas */
+.pg .card section ul {
+  list-style: disc;
+  padding-left: 24px;
+  margin-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+/* Aparência dos itens */
+.pg .card section li {
+  padding-left: 4px;
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--pg-paragrafo);
+}
+
+/* Cor dos marcadores */
+.pg .card section li::marker {
+  color: var(--pg-texto);
+}
+
+/* Espaçamento entre listas e parágrafos seguintes */
+.pg .card section ul + p {
+  margin-top: 12px;
+}
+
+/* Link da Política de Privacidade */
+.pg .card section a.interno {
+  color: var(--pg-texto);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.pg .card section a.interno:hover {
+  color: var(--pg-paragrafo);
+}
+
+/* Melhor leitura em dispositivos menores */
+@media (max-width: 800px) {
+  .pg .card section ul {
+    padding-left: 20px;
+  }
+
+  .pg .card section li {
+    font-size: 13px;
+  }
+}

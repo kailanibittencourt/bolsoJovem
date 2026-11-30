@@ -224,3 +224,75 @@ body {
 .pg > main {
   width: 100%;
 }
+
+/* Cards 1, 2 e 3: altura conforme o conteúdo */
+.pg .grade {
+  align-items: start;
+  margin-bottom: 14px;
+}
+
+.pg .grade > .card {
+  align-self: start;
+  height: fit-content;
+}
+
+/* Oculta os tópicos a partir do quarto item */
+.pg .grade .card:not(.expandido) ul li:nth-child(n + 4) {
+  display: none;
+}
+
+/* Exibe os demais tópicos quando expandido */
+.pg .grade .card.expandido ul li:nth-child(n + 4) {
+  display: block;
+}
+
+/* Botão Ver mais / Ver menos */
+.pg .btn-ver-mais {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  margin-top: 14px;
+  padding: 8px 15px;
+
+  background: var(--pg-selo);
+  color: var(--pg-texto);
+
+  border: 1px solid var(--pg-borda);
+  border-radius: 10px;
+
+  font-family: 'Poppins', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    transform 0.2s;
+}
+
+.pg .btn-ver-mais:hover {
+  background: var(--pg-lima);
+  transform: translateY(-1px);
+}
+
+.pg .btn-ver-mais:focus-visible {
+  outline: 2px solid var(--pg-texto);
+  outline-offset: 3px;
+}
+
+/* Espaçamento uniforme entre os cards 4, 5, 6, 7, 8 e 9 */
+.pg .pagina > article.card + article.card {
+  margin-top: 14px;
+}
+
+/* Ajustes dos cards em telas menores */
+@media (max-width: 900px) {
+  .pg .grade {
+    gap: 16px;
+  }
+
+  .pg .grade > .card {
+    width: 100%;
+  }
+}
