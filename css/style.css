@@ -1,134 +1,234 @@
-/* Remove os espaços padrão */
+:root {
+  --home-fundo: #edf2ea;
+  --home-painel: #0f3d2e;
+  --home-texto: #0f3d2e;
+  --home-paragrafo: #4a6a5b;
+  --home-lima: #b9f624;
+  --home-card: rgba(255, 255, 255, 0.76);
+  --home-borda: rgba(255, 255, 255, 0.65);
+}
+
+:root[data-tema='escuro'] {
+  --home-fundo: #0b1812;
+  --home-painel: #14281f;
+  --home-texto: #e4f0e9;
+  --home-paragrafo: #a9c0b3;
+  --home-lima: #b9f624;
+  --home-card: rgba(255, 255, 255, 0.09);
+  --home-borda: rgba(255, 255, 255, 0.13);
+}
+
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 body {
   font-family: 'Poppins', sans-serif;
-  background-color: #f5f5f5;
-  color: #173c2c;
-}
+  background-color: var(--home-fundo);
+  color: var(--home-texto);
+  min-height: 100vh;
 
-/* Logo e nome */
-header {
   display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 25px;
-  background-color: white;
+  flex-direction: column;
+
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease;
 }
 
-header img {
-  width: 40px;
-  height: 40px;
-  object-fit: contain;
-}
+.home-main {
+  flex: 1;
+  width: 100%;
+  max-width: 1040px;
 
-header h2 {
-  font-size: 22px;
-}
+  margin: 0 auto;
+  padding: 48px 20px;
 
-/* Espaço do cartão */
-main {
-  max-width: 1000px;
-  margin: 50px auto;
-  padding: 0 20px;
-
-  /* Dá profundidade ao giro */
+  /* Profundidade do efeito 3D */
   perspective: 1200px;
 }
 
-/* Cartão que vai girar */
 .cartao {
   display: grid;
-  transition: transform 0.8s;
+  width: 100%;
+
+  position: relative;
+
   transform-style: preserve-3d;
+
+  transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-/* Classe adicionada pelo JavaScript */
+/* Rotação para mostrar o verso */
+
 .cartao.girado {
   transform: rotateY(180deg);
 }
 
-/* As duas faces ocupam o mesmo espaço */
+/* As duas faces ocupam a mesma posição */
+
 .frente,
 .verso {
   grid-area: 1 / 1;
+
   min-width: 0;
   min-height: 420px;
-  padding: 40px;
-  border-radius: 40px;
-  background-color: #123626;
 
-  /* Esconde a face que está virada para trás */
+  padding: 40px;
+
+  border-radius: 32px;
+
+  background-color: var(--home-painel);
+
+  color: #ffffff;
+
   backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+
+  box-shadow: 0 18px 45px rgba(15, 61, 46, 0.14);
 }
 
-/* Frente */
+/* =========================================
+   FRENTE DO CARTÃO
+========================================= */
+
 .frente {
   display: flex;
   flex-direction: column;
+
   align-items: flex-start;
   justify-content: center;
 }
 
-.frente p:first-child {
-  padding: 7px 14px;
-  margin-bottom: 25px;
+/* Pequeno selo superior */
+
+.frente > p:first-child {
+  padding: 7px 15px;
+  margin-bottom: 24px;
+
   border-radius: 20px;
-  background-color: #405e4e;
-  color: #a3ff12;
+
+  background-color: rgba(185, 246, 36, 0.14);
+  border: 1px solid rgba(185, 246, 36, 0.2);
+
+  color: var(--home-lima);
+
   font-size: 14px;
+  font-weight: 500;
 }
+
+/* Título principal */
 
 .frente h1 {
   margin-bottom: 20px;
-  color: white;
-  font-size: 42px;
-  font-weight: normal;
+
+  color: #ffffff;
+
+  font-size: clamp(30px, 4vw, 42px);
+  font-weight: 600;
+  line-height: 1.2;
 }
 
-.frente p {
-  color: #c4c4c4;
-  font-size: 22px;
-  line-height: 1.5;
+/* Texto descritivo */
+
+.frente > p:not(:first-child) {
+  max-width: 680px;
+
+  color: #d5e2da;
+
+  font-size: 18px;
+  line-height: 1.7;
 }
 
-/* Botões */
-button {
-  padding: 14px 20px;
+/* =========================================
+   BOTÕES DO CARTÃO
+========================================= */
+
+.home-main button {
+  font-family: inherit;
   border: none;
-  border-radius: 18px;
-  background-color: #a3ff12;
-  color: #123626;
-  font-size: 15px;
   cursor: pointer;
 }
 
-button:hover {
-  background-color: #baff52;
+/* Botões descobrir e voltar */
+
+.home-main #descobrir,
+.home-main #voltar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 13px 20px;
+
+  border: 1px solid transparent;
+  border-radius: 14px;
+
+  background-color: var(--home-lima);
+  color: #0f3d2e;
+
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+
+  transition:
+    background-color 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
 }
 
-#descobrir {
+.home-main #descobrir:hover,
+.home-main #voltar:hover {
+  background-color: #caff63;
+
+  transform: translateY(-2px);
+
+  box-shadow: 0 5px 15px rgba(185, 246, 36, 0.18);
+}
+
+.home-main #descobrir:active,
+.home-main #voltar:active {
+  transform: scale(0.97);
+}
+
+.home-main button:focus-visible {
+  outline: 2px solid var(--home-lima);
+  outline-offset: 4px;
+}
+
+/* Posicionamento do botão descobrir */
+
+.home-main #descobrir {
   align-self: flex-end;
-  margin-top: 25px;
+  margin-top: 26px;
 }
 
-/* Verso */
+/* =========================================
+   VERSO DO CARTÃO
+========================================= */
+
 .verso {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+
   gap: 20px;
+
   align-content: center;
 
   /* Começa virado para trás */
   transform: rotateY(180deg);
 
-  /* Impede cliques enquanto está escondido */
+  /* Impede interação antes da rotação */
   pointer-events: none;
 }
+
+/* Controle das faces durante a rotação */
 
 .cartao.girado .frente {
   pointer-events: none;
@@ -138,73 +238,226 @@ button:hover {
   pointer-events: auto;
 }
 
-/* Quatro cards */
-.card {
+.verso .card {
   display: grid;
-  grid-template-columns: 50px 1fr;
+
+  grid-template-columns: 50px minmax(0, 1fr);
+
   column-gap: 15px;
+  row-gap: 4px;
+
   align-items: center;
-  padding: 18px;
-  border-radius: 14px;
-  background-color: white;
+  align-content: center;
+
+  min-width: 0;
+
+  padding: 20px;
+
+  border: 1px solid var(--home-borda);
+  border-radius: 18px;
+
+  /* Transparência */
+  background-color: var(--home-card);
+
+  /* Efeito de vidro */
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+
+  /* Animação de crescimento */
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    background-color 0.25s ease;
 }
 
-.card img {
+/* Crescimento ao passar o mouse ou acessar o card */
+
+.verso .card:hover,
+.verso .card:focus-within {
+  transform: scale(1.035) translateY(-3px);
+
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.16);
+
+  background-color: rgba(255, 255, 255, 0.9);
+}
+
+/* Crescimento enquanto o usuário pressiona o card */
+
+.verso .card:active {
+  transform: scale(1.04);
+}
+
+/* Ajuste de transparência no tema escuro */
+
+:root[data-tema='escuro'] .verso .card:hover,
+:root[data-tema='escuro'] .verso .card:focus-within {
+  background-color: rgba(255, 255, 255, 0.15);
+}
+
+/* =========================================
+   ELEMENTOS DOS CARDS
+========================================= */
+
+.verso .card img {
   grid-column: 1;
   grid-row: 1 / 4;
-  width: 50px;
-  height: 50px;
+
+  width: 46px;
+  height: 46px;
+
   object-fit: contain;
 }
 
-.card h2 {
+.verso .card h2 {
   grid-column: 2;
+
+  margin-bottom: 5px;
+
+  color: var(--home-texto);
+
   font-size: 17px;
-  margin-bottom: 6px;
+  font-weight: 700;
 }
 
-.card p {
+.verso .card p {
   grid-column: 2;
-  color: #66746c;
-  font-size: 14px;
-  line-height: 1.5;
+
+  color: var(--home-paragrafo);
+
+  font-size: 13px;
+  line-height: 1.6;
 }
 
-.card a {
+.verso .card a {
   grid-column: 2;
+
+  width: fit-content;
+
   margin-top: 8px;
-  color: #173c2c;
-  font-size: 14px;
+
+  color: var(--home-texto);
+
+  font-size: 13px;
+  font-weight: 600;
+
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 3px;
+
+  transition:
+    color 0.2s ease,
+    text-decoration-color 0.2s ease;
 }
 
-#voltar {
+.verso .card a:hover {
+  color: var(--home-paragrafo);
+  text-decoration-color: currentColor;
+}
+
+/* =========================================
+   BOTÃO VOLTAR
+========================================= */
+
+.home-main #voltar {
   grid-column: 1 / -1;
   justify-self: end;
+  margin-top: 4px;
 }
 
-/* Adaptação para celular */
-@media (max-width: 600px) {
-  main {
-    margin: 25px auto;
-    padding: 0 15px;
+@media (max-width: 800px) {
+  .home-main {
+    padding: 35px 20px;
   }
 
   .frente,
   .verso {
-    padding: 25px;
-    border-radius: 25px;
+    padding: 30px;
+    border-radius: 26px;
+  }
+
+  .frente > p:not(:first-child) {
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 600px) {
+  .home-main {
+    padding: 25px 15px;
+  }
+
+  .frente,
+  .verso {
+    padding: 24px;
+    border-radius: 22px;
+  }
+
+  .frente {
+    min-height: 400px;
   }
 
   .frente h1 {
     font-size: 30px;
   }
 
-  .frente p {
-    font-size: 18px;
+  .frente > p:not(:first-child) {
+    font-size: 15px;
   }
+
+  /* Cards ficam empilhados no celular */
 
   .verso {
     grid-template-columns: 1fr;
-    gap: 15px;
+    gap: 16px;
   }
+
+  .verso .card {
+    padding: 16px;
+    grid-template-columns: 44px minmax(0, 1fr);
+  }
+
+  .verso .card img {
+    width: 40px;
+    height: 40px;
+  }
+
+  .verso .card h2 {
+    font-size: 16px;
+  }
+
+  .verso .card p {
+    font-size: 13px;
+  }
+
+  .home-main #descobrir,
+  .home-main #voltar {
+    font-size: 13px;
+    padding: 12px 16px;
+  }
+}
+
+/* =========================================
+   ACESSIBILIDADE
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .cartao,
+  .verso .card,
+  .home-main button {
+    transition: none !important;
+  }
+
+  .verso .card:hover,
+  .verso .card:focus-within,
+  .verso .card:active {
+    transform: none;
+  }
+}
+.logo-titulo span {
+  color: #397a35;
 }
