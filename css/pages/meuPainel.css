@@ -22,6 +22,11 @@ body {
   color: var(--pg-texto);
   line-height: 1.4;
 }
+
+.logo-titulo span {
+  color: #397a35;
+}
+
 .pg a {
   color: inherit;
   text-decoration: none;

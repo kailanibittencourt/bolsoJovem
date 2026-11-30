@@ -46,6 +46,11 @@ body {
     background 0.3s,
     color 0.3s;
 }
+
+.logo-titulo span {
+  color: #397a35;
+}
+
 .pg a {
   color: inherit;
   text-decoration: none;
