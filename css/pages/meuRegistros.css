@@ -5,6 +5,51 @@
   padding-bottom: 30px;
 }
 
+.main-registros[hidden],
+.estado-acesso-registros[hidden] {
+  display: none;
+}
+
+.estado-acesso-registros {
+  width: min(680px, 90%);
+  margin: 48px auto auto;
+  padding: 32px 24px;
+  border: 1px solid var(--cinza-claro);
+  border-radius: 12px;
+  background-color: var(--branco);
+  color: var(--verde-escuro);
+  text-align: center;
+}
+
+body[data-nivel-acesso='visitante'] .btns-header > .btn-header {
+  display: none;
+}
+
+.estado-acesso-registros h1 {
+  margin-bottom: 10px;
+  font-size: var(--titulo);
+  font-weight: var(--peso-semibold);
+}
+
+.estado-acesso-registros p {
+  margin-bottom: 20px;
+  color: var(--cinza);
+  font-size: var(--texto-padrao);
+}
+
+.acoes-estado-acesso {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+.acoes-estado-acesso .botao-verde {
+  width: auto;
+  min-width: 150px;
+  margin: 0;
+}
+
 /* Cards Financeiros */
 
 .cards-financeiros {
