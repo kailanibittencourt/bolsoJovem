@@ -30,9 +30,14 @@ HTML, CSS e JavaScript.
 
 - `index.html` — página de entrada do site.
 - `pages/meusRegistros.html` — estrutura da tela de movimentações financeiras.
-- `components/header.html` e `components/footer.html` — componentes de navegação reutilizados nas páginas.
+- `components/header.html` , `components/footer.html` e `components/modais.html` — componentes de navegação e modais reutilizados nas páginas.
 - `css/variables.css` — variáveis de cores e fontes.
 - `css/components.css` — estilos do Header, Footer e componentes compartilhados.
+- `js/vlibras.js` — API oficial do GOV para leitura de Libras no site que é reutilizada nas páginas.
+- `js/acessibilidade.js` — Barra lateral de acessibilidade móvel que possui modo de alto contraste, aumentar/diminuir fonte e leitor de tela, que é reutilizada nas páginas.
+- `css/acessibilidade.css` — Estilização da acessibilidade reutilizada.
+- `js/modal.js` — Variáveis dos Modais e também do Menu Hambúrger.
+- `css/modal.css` — Estilização dos Modais reutilizados.
 - `[caminho do CSS]` — estilos específicos das páginas.
 - `[caminho do JavaScript]` — funcionalidades e interações do projeto.
 - `[caminho das imagens]` — imagens e ícones usados na interface.
