@@ -8,12 +8,15 @@
     <!-- Fontes do projeto (Plus Jakarta Sans + Inter) para manter a tipografia consistente -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
     <link rel="stylesheet" href="../css/metas.css" />
+    <link rel="stylesheet" href="../css/acessibilidade.css" />
   </head>
 
   <body id="metas" data-page="metas">
-
     <!-- HEADER(carregado de /componentes/header.html)
        O menu hambúrguer pode apontar para "metas.html" ou "metas.html#metas".-->
     <!-- Precisa linkar o header-->
@@ -47,7 +50,11 @@
 
           <!-- Botão "+ Nova Meta" (abre o modal sobreposto) -->
           <button type="button" class="btn-pill-lime js-abrir-modal">
-            <img src="../assets/icon/akar-icons_plus.svg" alt="" class="icon-btn" />
+            <img
+              src="../assets/icon/akar-icons_plus.svg"
+              alt=""
+              class="icon-btn"
+            />
             <span>Nova Meta</span>
           </button>
         </div>
@@ -59,7 +66,11 @@
           <div class="resumo-card__topo">
             <span class="resumo-card__label">TOTAL ECONOMIZADO</span>
             <span class="pill-economia">
-              <img src="../assets/icon/shooting-star.svg" alt="" class="icon-xs"/>
+              <img
+                src="../assets/icon/shooting-star.svg"
+                alt=""
+                class="icon-xs"
+              />
               + Economia do mês
             </span>
           </div>
@@ -70,21 +81,29 @@
 
           <div class="resumo-card__rodape">
             <span>Atualizado Hoje</span>
-            <img src="../assets/icon/arrow-up-right-green.svg" alt="" class="icon-xs"/>
+            <img
+              src="../assets/icon/arrow-up-right-green.svg"
+              alt=""
+              class="icon-xs"
+            />
           </div>
         </article>
 
         <article class="resumo-card">
           <div class="resumo-card__topo">
             <span class="resumo-card__label">METAS ATIVAS</span>
-            <img src="../assets/icon/chart.svg" alt="" class="icon-anel"/>
+            <img src="../assets/icon/chart.svg" alt="" class="icon-anel" />
           </div>
 
           <strong class="resumo-card__valor" id="total-metas-ativas">2</strong>
 
           <div class="resumo-card__rodape">
             <span>Atualizado Hoje</span>
-            <img src="../assets/icon/arrow-up-right-green.svg" alt="" class="icon-xs"/>
+            <img
+              src="../assets/icon/arrow-up-right-green.svg"
+              alt=""
+              class="icon-xs"
+            />
           </div>
         </article>
       </section>
@@ -100,7 +119,8 @@
           </div>
 
           <a href="#todas-as-metas" class="link-ver-todas" id="btn-ver-todas"
-            >Ver todas &gt;</a>
+            >Ver todas &gt;</a
+          >
         </div>
 
         <div class="metas-lista" id="lista-metas">
@@ -133,7 +153,11 @@
             </div>
 
             <div class="meta-card__previsao">
-              <img src="../assets/icon/calendar-agenda.svg" alt="" class="icon-xs"/>
+              <img
+                src="../assets/icon/calendar-agenda.svg"
+                alt=""
+                class="icon-xs"
+              />
               <span>Previsão: 8 meses</span>
             </div>
           </article>
@@ -187,7 +211,7 @@
       <section class="desafios-section" id="secao-desafios">
         <div class="section-title-group desafios-titulo">
           <h2>DESAFIOS</h2>
-          <img src="../assets/icon/trophy.svg" alt="" class="icon-trofeu"/>
+          <img src="../assets/icon/trophy.svg" alt="" class="icon-trofeu" />
         </div>
 
         <div class="desafios-lista">
@@ -283,7 +307,11 @@
                   aria-label="Data (DD/MM/AAAA)"
                   required
                 />
-                <img src="../assets/icon/calendario.svg" alt="" class="input-icone-esquerdo"/>
+                <img
+                  src="../assets/icon/calendario.svg"
+                  alt=""
+                  class="input-icone-esquerdo"
+                />
               </div>
             </div>
           </div>
@@ -305,7 +333,11 @@
                   <option value="Educação">Educação</option>
                   <option value="Outros">Outros</option>
                 </select>
-                <img src="../assets/icon/chevron-right.svg" alt="" class="select-icone-direito"/>
+                <img
+                  src="../assets/icon/chevron-right.svg"
+                  alt=""
+                  class="select-icone-direito"
+                />
               </div>
             </div>
 
@@ -364,5 +396,7 @@
     </div>
 
     <script src="../js/pages/metas.js"></script>
+    <script src="../js/vlibras.js"></script>
+    <script src="../js/acessibilidade.js"></script>
   </body>
 </html>

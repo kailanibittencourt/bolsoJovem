@@ -1,0 +1,57 @@
+.barra-acessibilidade {
+  position: fixed;
+  bottom: 20px;
+  left: 20px;
+  z-index: 9999;
+  display: flex;
+  gap: 8px;
+  background-color: #1e293b;
+  padding: 8px 12px;
+  border-radius: 50px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+
+.barra-acessibilidade button {
+  background-color: #334155;
+  color: #ffffff;
+  border: 1px solid #475569;
+  border-radius: 20px;
+  padding: 6px 12px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.barra-acessibilidade button:hover {
+  background-color: #16a34a;
+  border-color: #16a34a;
+}
+
+body.alto-contraste,
+body.alto-contraste header,
+body.alto-contraste main,
+body.alto-contraste section,
+body.alto-contraste footer,
+body.alto-contraste div,
+body.alto-contraste dialog {
+  background-color: #000000 !important;
+  color: #ffffff !important;
+  border-color: #ffff00 !important;
+}
+
+body.alto-contraste a,
+body.alto-contraste button,
+body.alto-contraste h1,
+body.alto-contraste h2,
+body.alto-contraste h3,
+body.alto-contraste span {
+  color: #ffff00 !important;
+}
+
+body.alto-contraste input,
+body.alto-contraste select {
+  background-color: #111111 !important;
+  color: #ffffff !important;
+  border: 1px solid #ffff00 !important;
+}
