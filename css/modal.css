@@ -55,10 +55,11 @@
 }
 
 .logo-modal img {
-  width: 52px;
-  height: 52px;
+  width: 46px;
+  height: 46px;
   object-fit: contain;
-  border-radius: 50%;
+  position: relative;
+  top: -5.3px;
 }
 
 .logo-modal span {

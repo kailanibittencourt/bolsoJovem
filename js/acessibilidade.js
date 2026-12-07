@@ -38,6 +38,28 @@ function initAcessibilidade() {
     document.body.appendChild(barra);
   }
 
+  function centralizarBarraDesktop() {
+    if (window.innerWidth < 1024) {
+      barra.style.left = '';
+      return;
+    }
+
+    const navHeader = header ? header.querySelector('.nav-header') : null;
+    if (header && navHeader && btnsHeader) {
+      const headerRect = header.getBoundingClientRect();
+      const navRect = navHeader.getBoundingClientRect();
+      const btnsRect = btnsHeader.getBoundingClientRect();
+      const pontoMedio =
+        (navRect.right - headerRect.left + (btnsRect.left - headerRect.left)) /
+        2;
+      barra.style.left = pontoMedio + 'px';
+    }
+  }
+
+  centralizarBarraDesktop();
+  window.addEventListener('resize', centralizarBarraDesktop);
+  window.addEventListener('load', centralizarBarraDesktop);
+
   let porcentagemFonte = 100;
   const btnAumentar = document.getElementById('btn-aumentar-fonte');
   const btnDiminuir = document.getElementById('btn-diminuir-fonte');

@@ -188,7 +188,6 @@ const htmlModais = `
 
       <div class="acoes-registro">
         <button type="submit" class="botao-salvar">Salvar</button>
-        <button type="button" class="botao-cancelar fechar-modal" data-modal="modal-registro">Cancelar</button>
       </div>
     </form>
   </dialog>
