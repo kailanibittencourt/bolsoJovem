@@ -1,79 +1,43 @@
 function initAcessibilidade() {
   if (document.querySelector('.barra-acessibilidade')) return;
 
-  const barra = document.createElement('aside');
+  const barra = document.createElement('div');
   barra.className = 'barra-acessibilidade';
+  barra.setAttribute('role', 'group');
   barra.setAttribute('aria-label', 'Ferramentas de acessibilidade');
 
+  const iconOuvir =
+    '<img src="https://img.icons8.com/ios/50/room-sound.png" alt="" aria-hidden="true" />';
+  const iconPausar =
+    '<img src="https://img.icons8.com/ios-filled/50/pause--v1.png" alt="" aria-hidden="true" />';
+  const iconContinuar =
+    '<img src="https://img.icons8.com/ios-filled/50/play--v1.png" alt="" aria-hidden="true" />';
+
   barra.innerHTML = `
-    <button type="button" id="btn-diminuir-fonte" aria-label="Diminuir tamanho do texto">A-</button>
-    <button type="button" id="btn-aumentar-fonte" aria-label="Aumentar tamanho do texto">A+</button>
-    <button type="button" id="btn-alto-contraste" aria-label="Ativar ou desativar alto contraste">Contraste</button>
-    <button type="button" id="btn-ouvir-pagina" aria-label="Ouvir texto selecionado ou conteúdo da página">Ouvir</button>
-    <button type="button" id="btn-parar-leitura" aria-label="Parar leitura em áudio" style="display: none;">Parar</button>
+    <button type="button" id="btn-diminuir-fonte" title="Diminuir texto" aria-label="Diminuir tamanho do texto">A-</button>
+    <button type="button" id="btn-aumentar-fonte" title="Aumentar texto" aria-label="Aumentar tamanho do texto">A+</button>
+    <button type="button" id="btn-alto-contraste" title="Alto contraste" aria-label="Ativar ou desativar alto contraste">
+      <img src="https://img.icons8.com/ios-filled/50/contrast.png" alt="" aria-hidden="true" />
+    </button>
+    <button type="button" id="btn-ouvir-pagina" title="Ouvir conteúdo" aria-label="Ouvir texto selecionado ou conteúdo da página">
+      ${iconOuvir}
+    </button>
+    <button type="button" id="btn-parar-leitura" title="Parar leitura" aria-label="Parar leitura em áudio" style="display: none;">
+      <img src="https://img.icons8.com/ios-filled/50/stop.png" alt="" aria-hidden="true" />
+    </button>
   `;
 
-  document.body.appendChild(barra);
-  let isDragging = false;
-  let hasMoved = false;
-  let startX = 0;
-  let startY = 0;
-  let initialLeft = 0;
-  let initialTop = 0;
+  const header = document.querySelector('.header');
+  const btnsHeader = header ? header.querySelector('.btns-header') : null;
 
-  barra.addEventListener('pointerdown', (e) => {
-    if (e.button !== 0 && e.pointerType === 'mouse') return;
+  if (header && btnsHeader) {
+    header.insertBefore(barra, btnsHeader);
+  } else if (header) {
+    header.appendChild(barra);
+  } else {
+    document.body.appendChild(barra);
+  }
 
-    const rect = barra.getBoundingClientRect();
-    isDragging = true;
-    hasMoved = false;
-    startX = e.clientX;
-    startY = e.clientY;
-    initialLeft = rect.left;
-    initialTop = rect.top;
-
-    barra.style.left = initialLeft + 'px';
-    barra.style.top = initialTop + 'px';
-    barra.style.bottom = 'auto';
-    barra.style.right = 'auto';
-  });
-
-  window.addEventListener('pointermove', (e) => {
-    if (!isDragging) return;
-
-    const deltaX = e.clientX - startX;
-    const deltaY = e.clientY - startY;
-
-    if (Math.abs(deltaX) > 4 || Math.abs(deltaY) > 4) {
-      hasMoved = true;
-    }
-
-    if (hasMoved) {
-      const maxLeft = window.innerWidth - barra.offsetWidth;
-      const maxTop = window.innerHeight - barra.offsetHeight;
-      const nextLeft = Math.max(0, Math.min(initialLeft + deltaX, maxLeft));
-      const nextTop = Math.max(0, Math.min(initialTop + deltaY, maxTop));
-
-      barra.style.left = nextLeft + 'px';
-      barra.style.top = nextTop + 'px';
-    }
-  });
-
-  window.addEventListener('pointerup', () => {
-    isDragging = false;
-  });
-
-  barra.addEventListener(
-    'click',
-    (e) => {
-      if (hasMoved) {
-        e.stopImmediatePropagation();
-        e.preventDefault();
-        hasMoved = false;
-      }
-    },
-    true,
-  );
   let porcentagemFonte = 100;
   const btnAumentar = document.getElementById('btn-aumentar-fonte');
   const btnDiminuir = document.getElementById('btn-diminuir-fonte');
@@ -119,7 +83,12 @@ function initAcessibilidade() {
   let ultimoTextoSelecionado = '';
 
   function resetarBotoesAudio() {
-    btnOuvir.textContent = 'Ouvir';
+    btnOuvir.innerHTML = iconOuvir;
+    btnOuvir.title = 'Ouvir conteúdo';
+    btnOuvir.setAttribute(
+      'aria-label',
+      'Ouvir texto selecionado ou conteúdo da página',
+    );
     btnParar.style.display = 'none';
     ultimoTextoSelecionado = '';
   }
@@ -135,8 +104,10 @@ function initAcessibilidade() {
     fala.onerror = resetarBotoesAudio;
 
     window.speechSynthesis.speak(fala);
-    btnOuvir.textContent = 'Pausar';
-    btnParar.style.display = 'inline-block';
+    btnOuvir.innerHTML = iconPausar;
+    btnOuvir.title = 'Pausar leitura';
+    btnOuvir.setAttribute('aria-label', 'Pausar leitura em áudio');
+    btnParar.style.display = 'flex';
   }
 
   btnOuvir.addEventListener('click', () => {
@@ -150,13 +121,17 @@ function initAcessibilidade() {
 
     if (window.speechSynthesis.speaking && !window.speechSynthesis.paused) {
       window.speechSynthesis.pause();
-      btnOuvir.textContent = 'Continuar';
+      btnOuvir.innerHTML = iconContinuar;
+      btnOuvir.title = 'Continuar leitura';
+      btnOuvir.setAttribute('aria-label', 'Continuar leitura em áudio');
       return;
     }
 
     if (window.speechSynthesis.paused) {
       window.speechSynthesis.resume();
-      btnOuvir.textContent = 'Pausar';
+      btnOuvir.innerHTML = iconPausar;
+      btnOuvir.title = 'Pausar leitura';
+      btnOuvir.setAttribute('aria-label', 'Pausar leitura em áudio');
       return;
     }
 

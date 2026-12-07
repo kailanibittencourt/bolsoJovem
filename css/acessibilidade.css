@@ -1,38 +1,76 @@
 .barra-acessibilidade {
-  position: fixed;
-  bottom: 20px;
-  left: 20px;
-  z-index: 9999;
   display: flex;
-  gap: 8px;
+  align-items: center;
+  gap: 6px;
   background-color: #1e293b;
-  padding: 8px 12px;
+  padding: 5px 8px;
   border-radius: 50px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
-  cursor: grab;
-  user-select: none;
-  touch-action: none;
-}
-
-.barra-acessibilidade:active {
-  cursor: grabbing;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
 }
 
 .barra-acessibilidade button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 1px solid #475569;
+  border-radius: 50%;
   background-color: #334155;
   color: #ffffff;
-  border: 1px solid #475569;
-  border-radius: 20px;
-  padding: 6px 12px;
-  font-size: 13px;
-  font-weight: 600;
+  font-family: var(--fonte-principal, 'Poppins', sans-serif);
+  font-size: 12px;
+  font-weight: 700;
   cursor: pointer;
-  transition: background-color 0.2s;
+  transition:
+    background-color 0.2s,
+    border-color 0.2s,
+    transform 0.2s;
+  flex-shrink: 0;
 }
 
-.barra-acessibilidade button:hover {
+.barra-acessibilidade button img {
+  width: 15px;
+  height: 15px;
+  object-fit: contain;
+  filter: brightness(0) invert(1);
+}
+
+.barra-acessibilidade button:hover,
+.barra-acessibilidade button:focus-visible {
   background-color: #16a34a;
   border-color: #16a34a;
+  transform: scale(1.06);
+}
+
+@media (max-width: 767px) {
+  .barra-acessibilidade {
+    gap: 3px;
+    padding: 3px 6px;
+  }
+
+  .barra-acessibilidade button {
+    width: 22px;
+    height: 22px;
+    font-size: 9px;
+  }
+
+  .barra-acessibilidade button img {
+    width: 11px;
+    height: 11px;
+  }
+}
+
+@media (max-width: 380px) {
+  .header .logo-titulo {
+    font-size: 15px;
+  }
+
+  .header .logo-img {
+    width: 32px;
+    height: 32px;
+  }
 }
 
 body.alto-contraste,
@@ -41,6 +79,8 @@ body.alto-contraste main,
 body.alto-contraste section,
 body.alto-contraste footer,
 body.alto-contraste div,
+body.alto-contraste nav,
+body.alto-contraste ul,
 body.alto-contraste dialog {
   background-color: #000000 !important;
   color: #ffffff !important;
@@ -49,11 +89,27 @@ body.alto-contraste dialog {
 
 body.alto-contraste a,
 body.alto-contraste button,
+body.alto-contraste p,
 body.alto-contraste h1,
 body.alto-contraste h2,
 body.alto-contraste h3,
-body.alto-contraste span {
+body.alto-contraste span,
+body.alto-contraste label {
   color: #ffff00 !important;
+}
+
+body.alto-contraste .barra-acessibilidade {
+  background-color: #000000 !important;
+  border: 1px solid #ffff00 !important;
+}
+
+body.alto-contraste .barra-acessibilidade button {
+  background-color: #111111 !important;
+  border: 1px solid #ffff00 !important;
+}
+
+body.alto-contraste .barra-acessibilidade button img {
+  filter: brightness(0) invert(1) sepia(1) saturate(10000%) hue-rotate(0deg) !important;
 }
 
 body.alto-contraste input,
