@@ -8,7 +8,9 @@ A plataforma foi pensada para ajudar jovens que estão começando a administrar 
 Projeto acadêmico e demonstrativo. O Bolso Jovem não é uma instituição financeira, não oferece serviços bancários e não substitui orientação financeira profissional.
 
 Site publicado: https://bolsojovem.netlify.app
+
 Repositório: https://github.com/kailanibittencourt/bolsoJovem
+
 Apresentação do projeto: https://docs.google.com/presentation/d/1fLUHqY8gfhiqYnpCz91O_5G5mF4_tDprFkPown67oio/edit?usp=sharing
 
 1. Objetivo do projeto
