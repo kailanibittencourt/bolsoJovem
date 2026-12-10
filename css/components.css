@@ -498,7 +498,7 @@ main {
 }
 
 .menu-indisponivel {
-  color: var(--cinza);
+  color: var(--verde-escuro);
   cursor: default;
 }
 
