@@ -14,16 +14,12 @@
     />
     <link rel="stylesheet" href="../css/metas.css" />
     <link rel="stylesheet" href="../css/acessibilidade.css" />
-    <link rel="stylesheet" href="../css/components.css">
-    <link rel="stylesheet" href="../css/variables.css">
-    <link rel="stylesheet" href="../css/modal.css">
+    <link rel="stylesheet" href="../css/components.css" />
+    <link rel="stylesheet" href="../css/variables.css" />
+    <link rel="stylesheet" href="../css/modal.css" />
   </head>
 
-
-
- </head>
-
-  <body>
+  <body id="metas" data-page="metas">
     <!-- HEADER -->
     <header class="header">
       <div class="logo-container">
@@ -207,22 +203,14 @@
       </aside>
     </div>
 
-
-  <body id="metas" data-page="metas">
-    <!-- HEADER(carregado de /componentes/header.html)
-       O menu hambúrguer pode apontar para "metas.html" ou "metas.html#metas".-->
-    <!-- Precisa linkar o header-->
-
     <div id="header-container"></div>
 
     <!-- CONTEÚDO PRINCIPAL DA TELA DE METAS -->
-
     <main class="metas-page" aria-label="Tela de Metas">
       <!-- Banner verde superior -->
       <section class="hero-banner">
         <div class="hero-banner__content">
           <span class="hero-badge">
-            <!-- [ÍCONE PRONTO] Bolinha/ícone verde ao lado de "Seu dinheiro mais organizado" -->
             <img
               src="../assets/icon/quadro-metas.svg"
               alt=""
@@ -237,7 +225,7 @@
 
         <div class="hero-banner__actions">
           <div class="hero-chart-icon" aria-hidden="true">
-            <img src="assets/icones/icone-grafico-banner.svg" alt="" />
+            <img src="../assets/icon/quadro-metas.svg" alt="" />
           </div>
 
           <!-- Botão "+ Nova Meta" (abre o modal sobreposto) -->
@@ -423,7 +411,6 @@
           <article class="desafio-card">
             <div class="desafio-card__esquerda">
               <span class="desafio-icone desafio-icone--roxo">
-                <!-- [ÍCONE PRONTO] Ícone de sacola/compras ("Semana sem compra desnecessárias") -->
                 <img src="../assets/icon/briefcase-business.svg" alt="" />
               </span>
               <div>
@@ -451,9 +438,6 @@
         </div>
       </section>
     </main>
-
-    <!-- FOOTER EXISTENTE (carregado de /componentes/footer.html)
-    <div id="footer-container"></div>
 
     <!-- MODAL DE "NOVA META" -->
     <div
@@ -563,7 +547,7 @@
 
           <!-- Linha 4: Descrição do objetivo -->
           <div class="campo-sonho">
-            <label for="descricao-meta">Valor que deseja guardar por mês</label>
+            <label for="descricao-meta">Descrição do objetivo</label>
             <textarea
               id="descricao-meta"
               name="descricaoMeta"
@@ -601,10 +585,26 @@
 
       <nav class="nav-footer" aria-label="Navegação secundaria">
         <ul class="nav-list-footer">
-          <li><a href="../pages/termosDeUso.html" class="nav-link-footer">Termos de Uso</a></li>
-          <li><a href="../pages/privacidade.html" class="nav-link-footer">Privacidade</a></li>
-          <li><a href="../pages/ajudaSuporte.html" class="nav-link-footer">Ajuda e Suporte</a></li>
-          <li><a href="../pages/educaçãoFinanceira.html" class="nav-link-footer">Educação Financeira</a></li>
+          <li>
+            <a href="../pages/termosDeUso.html" class="nav-link-footer"
+              >Termos de Uso</a
+            >
+          </li>
+          <li>
+            <a href="../pages/privacidade.html" class="nav-link-footer"
+              >Privacidade</a
+            >
+          </li>
+          <li>
+            <a href="../pages/ajudaSuporte.html" class="nav-link-footer"
+              >Ajuda e Suporte</a
+            >
+          </li>
+          <li>
+            <a href="../pages/educaçãoFinanceira.html" class="nav-link-footer"
+              >Educação Financeira</a
+            >
+          </li>
         </ul>
       </nav>
 
@@ -618,7 +618,7 @@
     <script src="../js/pages/metas.js"></script>
     <script src="../js/vlibras.js"></script>
     <script src="../js/acessibilidade.js"></script>
-     <script src="../js/acesso.js"></script>
+    <script src="../js/acesso.js"></script>
     <script src="../js/modal.js"></script>
     <script src="../js/acesso-interface.js"></script>
   </body>
